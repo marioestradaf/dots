@@ -7,9 +7,10 @@ Personal config files for macOS. See [CLAUDE.md](CLAUDE.md) for full new-laptop 
 | File/Directory | Description |
 |----------------|-------------|
 | `Brewfile` | All formulae, casks, and VS Code extensions — restored with `brew bundle` |
-| `alacritty/` | Terminal emulator — FiraCode Nerd Font, One Dark, borderless |
+| `Ghostty/` | Terminal emulator |
 | `nvim/` | Neovim — Packer, LSP (Mason), Telescope, Treesitter, nvim-tree |
-| `zsh/` | Shell — Oh-My-Zsh, NVM, asdf, Yarn |
+| `nvm/` | `default-packages` — npm globals auto-installed on every `nvm install` (e.g. socket.dev CLI) |
+| `zsh/` | Shell — Oh-My-Zsh, Homebrew, nvm, asdf, Starship |
 
 ## Install
 

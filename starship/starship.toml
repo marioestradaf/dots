@@ -1,0 +1,176 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+add_newline = false
+command_timeout = 1000
+
+format = """\
+${custom.directory_git}\
+${custom.directory_not_git}\
+$git_branch\
+$git_status\
+$ruby\
+$nodejs\
+$cmd_duration\
+${custom.git_newline_before_character}\
+$character"""
+
+palette = "snazzy"
+
+[palettes.snazzy]
+base00 = "#1e1f29"
+base01 = "#34353e"
+base02 = "#4a4b53"
+base03 = "#78787e"
+base04 = "#a5a5a9"
+base05 = "#eff0eb"
+base06 = "#f1f1f0"
+base07 = "#f1f1f0"
+red = "#ff5c57"
+orange = "#ff9f43"
+yellow = "#f3f99d"
+green = "#5af78e"
+cyan = "#9aedfe"
+blue = "#57c7ff"
+pink = "#ff6ac1"
+brown = "#b2643c"
+midnight_lightest = "#b4c3db"
+
+[line_break]
+disabled = true
+
+# ─────────────────────────────────
+# Git-aware layout
+# ─────────────────────────────────
+
+[custom.git_newline_before_character]
+command = "printf x"
+when = "git rev-parse --is-inside-work-tree >/dev/null 2>&1"
+format = "\n"
+
+# ─────────────────────────────────
+# Directory
+# ─────────────────────────────────
+
+[custom.directory_git]
+command = """
+repo_root="$(git rev-parse --show-toplevel)"
+repo_name="$(basename "$repo_root")"
+relative_path="${PWD#"$repo_root"}"
+
+if [ -z "$relative_path" ]; then
+  printf "%s" "$repo_name"
+else
+  printf "%s%s" "$repo_name" "$relative_path"
+fi
+"""
+when = "git rev-parse --is-inside-work-tree >/dev/null 2>&1"
+style = "bold fg:cyan"
+format = "[$output]($style) "
+
+[custom.directory_not_git]
+command = """
+path="${PWD/#$HOME/~}"
+printf "%s" "$path"
+"""
+when = "! git rev-parse --is-inside-work-tree >/dev/null 2>&1"
+style = "bold fg:midnight_lightest"
+format = "[$output]($style) "
+
+# ─────────────────────────────────
+# Git
+# ─────────────────────────────────
+
+[git_branch]
+symbol = " "
+style = "bold fg:pink"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "bold fg:orange"
+format = "[$all_status$ahead_behind]($style)"
+conflicted = "! "
+ahead = "⇡${count} "
+behind = "⇣${count} "
+diverged = "⇕⇡${ahead_count}⇣${behind_count} "
+untracked = "?${count} "
+stashed = "$ "
+modified = "*${count} "
+staged = "+${count} "
+renamed = "»${count} "
+deleted = "✘${count} "
+
+# ─────────────────────────────────
+# Ruby / Rails
+# ─────────────────────────────────
+
+[ruby]
+symbol = " "
+style = "bold fg:red"
+format = "[$symbol$version]($style) "
+detect_files = ["Gemfile", ".ruby-version"]
+detect_extensions = ["rb"]
+
+# ─────────────────────────────────
+# Node
+# ─────────────────────────────────
+
+[nodejs]
+symbol = " "
+style = "bold fg:green"
+format = "[$symbol$version]($style) "
+detect_files = ["package.json", ".node-version", ".nvmrc"]
+
+# ─────────────────────────────────
+# Duration
+# ─────────────────────────────────
+
+[cmd_duration]
+min_time = 1000
+style = "fg:base04"
+format = "[󰔚 $duration]($style) "
+
+# ─────────────────────────────────
+# Character
+# ─────────────────────────────────
+
+[character]
+success_symbol = "[▲](bold fg:blue)"
+error_symbol = "[▲](bold fg:red)"
+vimcmd_symbol = "[](bold fg:green)"
+vimcmd_replace_one_symbol = "[](bold fg:orange)"
+vimcmd_replace_symbol = "[](bold fg:orange)"
+vimcmd_visual_symbol = "[](bold fg:pink)"
+
+# ─────────────────────────────────
+# Noise control
+# ─────────────────────────────────
+
+[package]
+disabled = true
+
+[git_metrics]
+disabled = true
+
+[aws]
+disabled = true
+
+[gcloud]
+disabled = true
+
+[azure]
+disabled = true
+
+[docker_context]
+disabled = true
+
+[python]
+disabled = true
+
+[java]
+disabled = true
+
+[kotlin]
+disabled = true
+
+[lua]
+disabled = true

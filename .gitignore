@@ -1,0 +1,17 @@
+# Never commit real secrets — only the .example template is tracked
+.secrets.zsh
+**/.secrets.zsh
+*.secret
+*.secrets
+
+# Local-only env / credential files
+.env
+.env.*
+**/credentials
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# OS cruft
+.DS_Store

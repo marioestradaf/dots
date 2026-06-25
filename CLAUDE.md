@@ -23,27 +23,14 @@ After installing, add Homebrew to PATH for the current session (Apple Silicon):
 eval "$(/opt/homebrew/bin/brew shellenv)"
 ```
 
-## 3. Core packages
-
-```bash
-brew bundle --file=~/dots/Brewfile
-```
-
-Install Oh-My-Zsh:
-
-```bash
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-```
-
-## 4. Clone and link dotfiles
+## 3. Clone and run dotfiles installer
 
 ```bash
 git clone https://github.com/marioestradaf/dots.git ~/dots
-cd ~/dots
-bash install.sh
+bash ~/dots/install.sh
 ```
 
-`install.sh` creates symlinks for: `.zshrc`, `alacritty.yml`, and the full `nvim/` config.
+`install.sh` handles everything: Homebrew packages, Oh My Zsh, zsh plugins, and symlinks for `.zshrc`, `ghostty/config`, `starship.toml`, and the full `nvim/` config.
 
 ## 5. Secrets file (manual — never commit this)
 
@@ -61,12 +48,13 @@ Open `~/.secrets.zsh` and fill in:
 ## 6. Language runtimes
 
 ```bash
-# Node (pick the version the team uses)
+# Node — nvm (pick the version the team uses)
 nvm install --lts
 nvm alias default node
 ```
 
-Check `.tool-versions` in any project repo for pinned versions.
+`asdf` manages other runtimes (Ruby, etc.). Both nvm and asdf read the
+`.tool-versions` / `.nvmrc` pinned in each project repo.
 
 ## 7. Neovim plugins
 
@@ -77,12 +65,6 @@ Open nvim once and run:
 ```
 
 Then reopen nvim — Treesitter parsers and LSP servers install via Mason on first use.
-
-The font used in Alacritty is **FiraCode Nerd Font**:
-
-```bash
-brew install --cask font-fira-code-nerd-font
-```
 
 ---
 
